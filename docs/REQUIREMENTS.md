@@ -181,7 +181,7 @@ Công chứng: viết "hỗ trợ công chứng" hoặc "dịch thuật công ch
 | Footer | Tên đầy đủ | 25–35 từ | 56 / 44px | `navy` |
 
 - Số từ tính theo bản tiếng Việt. Bản tiếng Anh bám theo độ dài tương đương.
-- **Khoảng cách giữa hai section ("Chung")**: tổng 96px PC, 64px mobile, gồm đệm dưới 56 / 36px của section trên và đệm trên 40 / 28px của section dưới. Không cộng thêm khoảng riêng cho từng section.
+- **Khoảng cách giữa hai section ("Chung")**: tổng 96px PC, 64px mobile, gồm đệm dưới 56 / 36px của section trên và đệm trên 40 / 28px của section dưới. Không cộng thêm khoảng riêng cho từng section. Riêng `#dich-vu` có đệm trên đủ 96 / 64px vì hero không có đệm đáy.
 - Tiêu đề → nội dung: 48px PC, 32px mobile. Khoảng cách thẻ: 28px PC, 16px mobile. Đoạn văn rộng tối đa 640px.
 - Nền section chuyển dần sang nhau, không cắt gắt. Riêng footer có mép cong.
 - **Không để một chữ rơi xuống dòng cuối** ở mọi kích thước màn hình.
@@ -414,6 +414,7 @@ Các con số trên website khách như "6000+ dự án", "50 ngôn ngữ", "d�
 
 | Ngày | Thay đổi |
 |---|---|
+| 17/12/2026 | `#dich-vu`: người dùng yêu cầu tiêu đề cách hero xa hơn (mục 6.4) |
 | 17/12/2026 | Người dùng yêu cầu thêm link dichthuattana.com vào menu header và footer (mục 7) |
 | 17/12/2026 | Điện thoại: người dùng yêu cầu ảnh và khung USP ở `#gioi-thieu` không lệch trái, phải; tiêu đề `#quy-trinh` canh giữa (mục 6.4, 6.6) |
 | 17/12/2026 | Điện thoại: người dùng yêu cầu menu phủ kín màn hình và khóa cuộn, ảnh hero nằm sát dưới hai nút (mục 6.4, 7) |

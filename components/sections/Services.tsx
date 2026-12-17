@@ -14,7 +14,7 @@ const inline = (text: string) => text.charAt(0).toLowerCase() + text.slice(1)
 /** Hai thẻ quốc gia ghim theo cuộn: thẻ Trung Quốc trượt lên phủ thẻ Hàn Quốc. */
 export function Services({ locale, t }: SectionProps) {
   return (
-    <Section id="dich-vu" tone="surface" from="white">
+    <Section id="dich-vu" tone="surface" from="white" afterHero>
       <SectionHeading id="dich-vu" title={t.services.title} center className="mb-8 lg:mb-12" />
       <CardStack
         label={t.services.switchLabel}
