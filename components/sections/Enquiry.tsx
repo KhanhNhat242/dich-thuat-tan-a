@@ -9,7 +9,7 @@ import type { SectionProps } from './types'
 
 export function Enquiry({ locale, t }: SectionProps) {
   return (
-    <Section id="dang-ky" tone="tint" from="white" space="xl">
+    <Section id="dang-ky" tone="tint" from="surface">
       {/* Desktop: câu miễn trừ nằm cuối cột trái, ngang nút gửi. Điện thoại: ngay dưới form. */}
       <div className="grid gap-x-16 gap-y-7 lg:grid-cols-[5fr_7fr] lg:grid-rows-[1fr_auto]">
         <div>

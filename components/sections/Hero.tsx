@@ -1,31 +1,75 @@
 import Image from 'next/image'
 import { ContactLink } from '@/components/ui/ContactLink'
-import { PrefillLink } from '@/components/ui/PrefillLink'
+import { FoldText, type FoldTextProps } from '@/components/ui/FoldText'
+import { ShinyText } from '@/components/ui/ShinyText'
 import { site } from '@/data/site'
-import { countries } from '@/data/visas'
 import { nb } from '@/lib/typography'
 import type { SectionProps } from './types'
 
-/** Vừa đúng một màn hình dưới header. Hai khung ảnh nghiêng theo nét chữ T của logo, tràn tới mép phải. */
-export function Hero({ locale, t }: SectionProps) {
+// Ảnh ghép từ ảnh tạo bằng AI, dùng tạm cho demo.
+// TODO(data): thay bằng ảnh có bản quyền hoặc ảnh khách cung cấp.
+const photo = { src: '/images/placeholder/hero-travellers.webp', width: 1300, height: 1090 }
+
+// Cỡ và độ đậm chữ theo h1, để tiêu đề vẫn vừa cột và hero vừa một màn hình.
+const fold: FoldTextProps = {
+  foldStyle: 'paper',
+  splitBy: 'char',
+  hinge: 'top',
+  trigger: 'scroll',
+  foldAngle: 92,
+  duration: 0.65,
+  stagger: 0.045,
+  staggerFrom: 'start',
+  ease: 'power3.out',
+  hoverRefold: true,
+  refoldRadius: 140,
+  refoldAngle: 45,
+  perspective: 700,
+  creaseShading: 0.55,
+  fontSize: 'inherit',
+  fontWeight: 'inherit',
+}
+
+function Plane({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
+      <path
+        fill="currentColor"
+        d="M22 12c0-.9-1-1.5-2.2-1.5h-5.3L9.2 2.5H7l2.6 8H5L3.2 8H1.5l1.2 4-1.2 4h1.7L5 13.5h4.6l-2.6 8h2.2l5.3-8h5.3C21 13.5 22 12.9 22 12Z"
+      />
+    </svg>
+  )
+}
+
+/** Vừa đúng một màn hình dưới header, màn hình từ 1536px thì thấp hơn: chữ bên trái, khung ảnh bên phải trên dải chéo, công trình nhô khỏi khung. */
+export function Hero({ t }: SectionProps) {
   const [first, second, third] = t.hero.title
   return (
-    <section
-      id="top"
-      aria-labelledby="top-title"
-      className="relative flex min-h-[calc(100svh-var(--header-h))] flex-col overflow-hidden bg-white lg:flex-row"
-    >
-      <div className="flex flex-col justify-center px-(--gutter) pt-7 pb-6 md:pt-12 md:pb-10 max-[22rem]:pt-5 lg:w-[53%] lg:shrink-0 lg:py-10 lg:pr-6">
+    <section id="top" aria-labelledby="top-title" className="hero">
+      <div aria-hidden="true" className="hero-band" />
+      <div aria-hidden="true" className="hero-band hero-band-edge" />
+
+      <div className="hero-copy">
         <h1
           id="top-title"
-          className="text-[2.125rem] leading-[1.12] font-bold tracking-[-0.03em] md:text-6xl lg:text-[clamp(2.75rem,min(10svh,5.8vw),5.5rem)]"
+          className="text-[2.125rem] leading-[1.12] font-bold tracking-[-0.03em] md:text-6xl lg:text-[clamp(2.5rem,min(9svh,5.2vw),5rem)]"
         >
-          <span className="block">{nb(first)}</span>
-          <span className="block whitespace-nowrap text-cta">{nb(second)}</span>
-          <span className="block whitespace-nowrap text-cta">{nb(third)}</span>
+          <span className="block"><FoldText text={nb(first)} {...fold} /></span>
+          <span className="block whitespace-nowrap text-cta"><FoldText text={nb(second)} {...fold} /></span>
+          <span className="block whitespace-nowrap text-cta"><FoldText text={nb(third)} {...fold} /></span>
         </h1>
-        <p className="mt-4 max-w-[36rem] text-muted md:mt-6 md:text-xl md:leading-relaxed">{nb(t.hero.lead)}</p>
-        <div className="mt-5 flex flex-wrap gap-3 md:mt-9 md:gap-4">
+        <p className="hero-lead">
+          <ShinyText
+            text={nb(t.hero.lead)}
+            color="var(--lead-color)"
+            shineColor="var(--lead-shine)"
+            speed={2}
+            shineWidth={40}
+            softness={0.8}
+            trigger="loop"
+          />
+        </p>
+        <div className="mt-5 flex flex-wrap gap-3 md:gap-4 lg:mt-[min(2rem,3svh)]">
           <a href="#dang-ky" className="btn btn-primary max-md:flex-1 max-md:px-3 md:px-7 md:text-lg">
             {t.hero.primary}
           </a>
@@ -35,42 +79,19 @@ export function Hero({ locale, t }: SectionProps) {
         </div>
       </div>
 
-      <div className="relative min-h-[11rem] flex-1 max-[22rem]:min-h-[10rem]">
-        <div className="hero-panels absolute inset-y-0 -right-16 flex gap-2 max-lg:-left-16 lg:-right-[5.5svh] lg:left-6 lg:gap-3">
-          <div aria-hidden="true" className="w-2 shrink-0 bg-brand max-lg:hidden lg:w-3" />
-          {countries.map((country, index) => (
-            <div key={country.id} className="hero-panel">
-              <div className="hero-panel-inner">
-                <Image
-                  src={country.heroImage}
-                  alt={country.heroAlt[locale]}
-                  fill
-                  preload={index === 0}
-                  loading={index === 0 ? undefined : 'eager'}
-                  sizes="(min-width: 64rem) 42vw, 80vw"
-                  className={`object-cover ${index === 0 ? 'object-[50%_78%]' : 'object-[50%_45%]'}`}
-                />
-              </div>
-              <PrefillLink
-                prefill={{ country: country.id }}
-                className="group absolute inset-0 flex items-end text-white focus-visible:-outline-offset-6 focus-visible:outline-white"
-              >
-                {/* Mảng màu đặc thay cho lớp phủ gradient: chữ luôn đủ tương phản */}
-                <span
-                  className={`flex w-full items-center bg-navy transition-colors duration-200 group-hover:bg-cta max-md:h-14 md:h-28 lg:h-34 ${
-                    index === 0 ? 'pr-2 pl-22 md:pl-28 lg:pr-6 lg:pl-9' : 'pr-30 pl-1 md:pl-8 max-[22rem]:pr-32 max-[22rem]:pl-2 lg:pr-34 lg:pl-8 lg:max-xl:pr-30 lg:max-xl:pl-5'
-                  }`}
-                >
-                  <span className="hero-panel-text block">
-                    <span className="block text-[0.875rem] leading-tight max-[22rem]:whitespace-normal lg:max-xl:whitespace-normal min-[26rem]:text-base font-bold whitespace-nowrap md:text-2xl lg:max-xl:text-lg">
-                      {nb(country.visaName[locale])}
-                    </span>
-                    <span className="mt-1 block max-md:hidden lg:max-xl:hidden">{nb(country.heroNote[locale])}</span>
-                  </span>
-                </span>
-              </PrefillLink>
-            </div>
-          ))}
+      <div className="hero-stage">
+        <div className="hero-picture">
+          <div aria-hidden="true" className="hero-frame" />
+          <div className="hero-cutout">
+            <Image
+              {...photo}
+              alt={t.hero.photoAlt}
+              preload
+              sizes="(min-width: 64rem) 48vw, 90vw"
+              className="absolute bottom-0 left-0 h-auto w-full max-w-none"
+            />
+          </div>
+          <Plane className="hero-plane" />
         </div>
       </div>
     </section>

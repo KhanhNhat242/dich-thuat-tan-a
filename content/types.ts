@@ -6,19 +6,40 @@ export type Content = {
   nav: {
     label: string
     items: { id: string; label: string }[]
+    /** Link tới website dịch thuật (site.website), mở tab mới */
+    translation: { label: string; hint: string }
     open: string
     close: string
     language: string
     call: string
     home: string
   }
-  hero: { title: [string, string, string]; lead: string; primary: string; zalo: string }
-  services: Section & { typesLabel: string; includesLabel: string; cta: string }
+  hero: {
+    title: [string, string, string]
+    lead: string
+    primary: string
+    zalo: string
+    countries: string
+    photoAlt: string
+  }
+  services: Section & { typesLabel: string; includesLabel: string; switchLabel: string; cta: string }
   purposes: Section
-  papers: Section & { imageAlt: string }
+  papers: Section & { phoneLabel: string }
   about: Section & { usps: { title: string; text: string; link: string }[] }
-  process: Section & { cta: string; steps: { title: string; text: string }[] }
-  faq: Section & { contact: string }
+  process: Section & { cta: string; stepLabel: string; steps: { title: string; text: string }[] }
+  faq: Section & {
+    ask: {
+      title: string
+      text: string
+      label: string
+      placeholder: string
+      send: string
+      empty: string
+      copied: string
+      failed: string
+      messageTitle: string
+    }
+  }
   form: Section & {
     stepsLabel: string
     steps: [string, string, string]

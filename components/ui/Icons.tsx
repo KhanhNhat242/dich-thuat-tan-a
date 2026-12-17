@@ -60,6 +60,18 @@ const paths = {
     </>
   ),
   alert: <path d="M12 3.5 2.5 20h19L12 3.5ZM12 10v4.5M12 17.2v.1" />,
+  calendar: (
+    <>
+      <rect x="3.5" y="5" width="17" height="15.5" rx="2" />
+      <path d="M3.5 10h17M8 3v4M16 3v4M9 15.2l2.2 2.2 4-4" />
+    </>
+  ),
+  result: (
+    <>
+      <path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8l-5-5Z" />
+      <path d="M14 3v5h5M8.5 14.5l2.5 2.5 4.5-4.5" />
+    </>
+  ),
   plus: <path d="M12 5v14M5 12h14" />,
   minus: <path d="M5 12h14" />,
   link: <path d="M8 16 17 7M9.5 7H17v7.5" />,

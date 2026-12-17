@@ -61,7 +61,7 @@ export function Footer({ t }: { locale: Locale; t: Content }) {
         </div>
       </div>
       <div className="container-x pb-8">
-        <div className="flex flex-col gap-2 border-t border-white/20 pt-6 text-sm max-lg:pr-14 lg:flex-row lg:justify-between lg:gap-10">
+        <div className="flex flex-col gap-2 border-t border-white/20 pt-6 pr-14 text-sm lg:flex-row lg:justify-between lg:gap-10">
           <p>{nb(t.disclaimer)}</p>
           <p className="shrink-0">{nb(t.footer.rights)}</p>
         </div>

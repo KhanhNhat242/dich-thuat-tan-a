@@ -56,6 +56,11 @@ export function Header({ locale, nav }: { locale: Locale; nav: Content['nav'] })
   const [open, setOpen] = useState(false)
   const [mounted, setMounted] = useState(false)
 
+  useEffect(() => {
+    document.documentElement.classList.toggle('nav-open', open)
+    return () => document.documentElement.classList.remove('nav-open')
+  }, [open])
+
   return (
     <header className="container-x sticky top-0 z-40 flex h-(--header-h) items-center justify-between gap-4 border-b border-line bg-white">
       <a href="#top" aria-label={nav.home} className="shrink-0">
@@ -71,18 +76,30 @@ export function Header({ locale, nav }: { locale: Locale; nav: Content['nav'] })
       </a>
 
       <nav aria-label={nav.label} className="hidden xl:block">
-        <ul className="flex gap-1">
+        <ul className="flex min-[90rem]:gap-1">
           {nav.items.map((item) => (
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
                 aria-current={active === item.id ? 'location' : undefined}
-                className="relative flex h-11 items-center px-3 font-medium whitespace-nowrap text-ink transition-colors after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-brand after:transition-transform hover:text-cta aria-[current]:text-cta aria-[current]:after:scale-x-100"
+                className="relative flex h-11 items-center px-2.5 font-medium min-[90rem]:px-3 whitespace-nowrap text-ink transition-colors after:absolute after:inset-x-2.5 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-brand after:transition-transform hover:text-cta aria-[current]:text-cta aria-[current]:after:scale-x-100"
               >
                 {item.label}
               </a>
             </li>
           ))}
+          <li>
+            <a
+              href={site.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-11 items-center gap-1 px-2.5 font-medium min-[90rem]:px-3 whitespace-nowrap text-ink transition-colors hover:text-cta"
+            >
+              {nav.translation.label}
+              <Icon name="link" className="size-4" />
+              <span className="sr-only">({nav.translation.hint})</span>
+            </a>
+          </li>
         </ul>
       </nav>
 
@@ -113,21 +130,40 @@ export function Header({ locale, nav }: { locale: Locale; nav: Content['nav'] })
       {/* Chỉ dựng sau lần mở đầu tiên, nên Ant Design không chạy lúc prerender */}
       {mounted && (
         <AntdProvider locale={locale}>
-          <Drawer open={open} onClose={() => setOpen(false)} title={nav.label} closable={{ 'aria-label': nav.close }}>
-            <ul className="-mt-2">
+          <Drawer
+            rootClassName="nav-drawer"
+            open={open}
+            onClose={() => setOpen(false)}
+            title={nav.label}
+            closable={{ 'aria-label': nav.close }}
+          >
+            <ul className="-mt-2 mb-6">
               {nav.items.map((item) => (
                 <li key={item.id} className="border-b border-line">
                   <a
                     href={`#${item.id}`}
                     onClick={() => setOpen(false)}
-                    className="flex min-h-14 items-center text-lg font-medium text-navy"
+                    className="flex min-h-16 items-center text-xl font-medium text-navy"
                   >
                     {item.label}
                   </a>
                 </li>
               ))}
+              <li className="border-b border-line">
+                <a
+                  href={site.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
+                  className="flex min-h-16 items-center gap-2 text-xl font-medium text-navy"
+                >
+                  {nav.translation.label}
+                  <Icon name="link" className="size-5" />
+                  <span className="sr-only">({nav.translation.hint})</span>
+                </a>
+              </li>
             </ul>
-            <ContactLink href={site.phone.href} className="btn btn-primary mt-6 w-full">
+            <ContactLink href={site.phone.href} className="btn btn-primary mt-auto w-full shrink-0">
               <Icon name="phone" />
               {nav.call} {site.phone.display}
             </ContactLink>

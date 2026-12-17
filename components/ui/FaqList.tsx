@@ -13,8 +13,8 @@ export function FaqList({ items }: { items: { id: string; question: string; answ
       defaultActiveKey={items[0].id}
       expandIconPlacement="end"
       expandIcon={({ isActive }) => (
-        <span className="faq-mark">
-          <Icon name={isActive ? 'minus' : 'plus'} className="size-6" />
+        <span className="faq-mark grid size-8 place-items-center rounded-full bg-cta text-white">
+          <Icon name={isActive ? 'minus' : 'plus'} className="size-5" />
         </span>
       )}
       items={items.map((item) => ({

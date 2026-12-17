@@ -40,7 +40,7 @@ Mọi thay đổi về code, nội dung, thiết kế đều phải theo các ru
 
 ## R4. Kỹ thuật
 
-Stack cố định: **Next.js 16.4 App Router · React 19.3 · TypeScript strict · Tailwind CSS 4 · Ant Design 6**. Hỏi trước khi thêm thư viện.
+Stack cố định: **Next.js 16.4 App Router · React 19.3 · TypeScript strict · Tailwind CSS 4 · Ant Design 6**. `gsap` chỉ dùng cho `components/ui/FoldText.tsx`. Hỏi trước khi thêm thư viện.
 
 - Trước khi dùng API của Next, đọc `node_modules/next/dist/docs/`. Nếu thư mục này không có, kiểm tra kiểu trong `node_modules/next` và **không dựa vào trí nhớ**.
 - `cacheComponents` đang bật: dữ liệu lúc request phải nằm trong `<Suspense>` hoặc dùng `'use cache'` đúng cách.
@@ -76,12 +76,12 @@ Component đặt tên `PascalCase.tsx`; file khác và anchor dùng `kebab-case`
 - **Không để một chữ rơi xuống dòng cuối**: mọi tiêu đề và đoạn văn đi qua `nb()` trong `lib/typography.ts`.
 - Kích thước dùng `rem` để giao diện phóng theo màn hình lớn. Không đặt bề rộng tối đa bằng `px`.
 - Không đổi màu, kéo méo hay phóng to logo quá cỡ gốc. Đặt logo trên nền trắng.
-- Phong cách theo REQUIREMENTS mục 6.6: mảng màu đặc, icon nét, hover 150–200ms chỉ đổi màu. Không phủ gradient lên ảnh, không phóng ảnh khi hover.
+- Phong cách theo REQUIREMENTS mục 6.6: mảng màu đặc, icon nét, hover 150–200ms chỉ đổi màu. Khối chạy theo cuộn (`#dich-vu`, `#giay-to`, `#quy-trinh`) ghim bằng `position: sticky`, không chặn cuộn; dùng lại `lib/use-scroll-steps.ts`. Không phủ gradient lên ảnh (trừ chân ảnh ở `#muc-dich` để đọc được chữ, class `photo-caption`), không phóng ảnh khi hover.
 - Trên nền `navy`: link, chữ, viền focus dùng trắng; không dùng `cta`. Không đặt chữ đỏ "Tân Á" sát nút cam.
 - Theo danh sách chống "AI slop" ở mục 6.6: không icon trong ô màu, không lặp lưới thẻ, không canh giữa hàng loạt, màu cam chỉ cho thứ bấm được, mỗi ảnh dùng một lần.
 - Trạng thái (lỗi, đã chọn, đã xong) luôn có icon hoặc chữ đi cùng màu.
 - Không dùng gradient sặc sỡ, emoji làm icon, popup tự bật, đếm ngược hay khan hiếm giả.
-- Hiệu ứng dùng lại `data-reveal` có sẵn, chỉ cho ảnh, nhẹ, và tôn trọng `prefers-reduced-motion`. Nội dung vẫn phải đọc được khi JavaScript lỗi.
+- Hiệu ứng dùng lại `data-reveal` có sẵn, chỉ cho ảnh (riêng ảnh ở `#gioi-thieu` được nổi bồng bềnh, tiêu đề hero dùng `FoldText`, câu dẫn hero dùng `ShinyText`), nhẹ, và tôn trọng `prefers-reduced-motion`. Nội dung vẫn phải đọc được khi JavaScript lỗi.
 - Làm ở 375px trước. Vùng chạm tối thiểu 44px. Ô nhập có label, cỡ chữ tối thiểu 16px. Nút nổi không che CTA.
 
 ## R6. Không quay lại template

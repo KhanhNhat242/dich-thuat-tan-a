@@ -8,7 +8,6 @@ export type Office = {
   phones: { display: string; href: string }[]
   image: string
   imageAlt: Localized
-  imagePosition: string
   email: string | null
   hours: Localized | null
 }
@@ -26,7 +25,6 @@ export const offices: Office[] = [
     ],
     image: '/images/offices/ha-noi.webp',
     imageAlt: { vi: 'Lối vào văn phòng Tân Á tại Hà Nội', en: 'Entrance to the Tân Á office in Hanoi' },
-    imagePosition: '62% 42%',
     email: null,
     hours: null,
   },
@@ -38,7 +36,6 @@ export const offices: Office[] = [
     phones: [{ display: '0817 789 395', href: 'tel:+84817789395' }],
     image: '/images/offices/da-nang.webp',
     imageAlt: { vi: 'Mặt tiền văn phòng Tân Á tại Đà Nẵng', en: 'Front of the Tân Á office in Da Nang' },
-    imagePosition: '50% 67%',
     email: null,
     hours: null,
   },
@@ -50,11 +47,16 @@ export const offices: Office[] = [
     phones: [{ display: '02822 489 595', href: 'tel:+842822489595' }],
     image: '/images/offices/ho-chi-minh.webp',
     imageAlt: { vi: 'Mặt tiền văn phòng Tân Á tại TP. Hồ Chí Minh', en: 'Front of the Tân Á office in Ho Chi Minh City' },
-    imagePosition: '50% 84%',
     email: null,
     hours: null,
   },
 ]
+
+/** Ảnh lớn ở #gioi-thieu: mặt tiền Đà Nẵng, cắt phần dưới và che SĐT trên biển đang lệch với website (M8) */
+export const storefront: { image: string; imageAlt: Localized } = {
+  image: '/images/offices/da-nang-front.webp',
+  imageAlt: offices[1].imageAlt,
+}
 
 export const directionsUrl = (office: Office) =>
   `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`Dịch Thuật Tân Á, ${office.address}`)}`

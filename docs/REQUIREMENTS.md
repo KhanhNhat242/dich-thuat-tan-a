@@ -139,7 +139,7 @@ Công chứng: viết "hỗ trợ công chứng" hoặc "dịch thuật công ch
 | `brand` | `#F15921` | Cam của web khách: mảng trang trí, icon, đường kẻ. **Không đặt chữ thường lên trên và không dùng làm màu chữ** | 3,39 |
 | `cta` | `#C8400F` | **Nền nút chính** (chữ trắng), link, chữ màu cam | 5,00 |
 | `cta-hover` | `#A83408` | Nút khi hover / nhấn | 6,65 |
-| `logo-red` | `#C8102E` | Chữ "Tân Á" trong tiêu đề "Vì sao chọn Tân Á" | 5,88 |
+| `logo-red` | `#C8102E` | Màu của logo. Hiện không dùng cho chữ | 5,88 |
 | `navy` | `#1B2A4A` | Tiêu đề, nền footer | 14,22 |
 | `ink` | `#1F2937` | Chữ chính | 14,68 |
 | `muted` | `#4B5563` | Chữ phụ | 7,56 |
@@ -169,18 +169,19 @@ Công chứng: viết "hỗ trợ công chứng" hoặc "dịch thuật công ch
 
 | Section | Tiêu đề | Nội dung | Padding dọc PC / mobile | Nền |
 |---|---|---|---|---|
-| Hero `#top` | 8–12 từ | 18–26 từ dẫn + 2 nút | Vừa đúng 1 màn hình (thay cho 84 / 52px) | `white` |
-| `#dich-vu` | 5–8 từ | 2 cột quốc gia: ảnh, phần làm giúp, bảng loại visa | 104 / 64px | `surface` |
-| `#muc-dich` | 5–8 từ | 1 dải chọn 4 ô | 96 / 60px, nối liền `#dich-vu` | `surface` |
-| `#giay-to` | 5–8 từ | Bảng 5 dòng, 14–20 từ / dịch vụ, 1 ảnh | 104 / 64px | `white` |
-| `#gioi-thieu` | 5–8 từ | 3 USP (ý đầu lớn hơn) + ảnh 3 văn phòng | 104 / 64px, nối liền `#giay-to` | `white` |
-| `#quy-trinh` | 5–8 từ | 12–16 từ / bước | 96 / 60px | `surface` |
-| `#hoi-dap` | 5–8 từ | 4–5 câu | 96 / 60px | `white` |
-| `#dang-ky` | 6–10 từ | 15–22 từ hướng dẫn | 112 / 72px | `tint` |
-| `#lien-he` | 5–8 từ | Bảng địa chỉ, SĐT, chỉ đường | 96 / 60px | `white` |
+| Hero `#top` | 8–12 từ | 18–26 từ dẫn + 2 nút | Máy tính: vừa đúng 1 màn hình; từ 1536px trở lên cao tối đa 80% màn hình và 40rem. Điện thoại và máy tính bảng: cao theo nội dung, ảnh nằm ngay dưới hai nút. Chữ trái, khung ảnh phải trên dải chéo navy – cam | `white` |
+| `#dich-vu` | 5–8 từ | 2 thẻ quốc gia ghim theo cuộn: chữ và bảng loại visa bên trái, ảnh cạnh chéo bên phải | Chung | `surface` |
+| `#muc-dich` | 5–8 từ | 4 thẻ ảnh so le: hàng trên lớn – nhỏ, hàng dưới nhỏ – lớn | Chung | `surface` |
+| `#giay-to` | 5–8 từ | Vòng 5 ảnh tròn quay theo cuộn, 14–20 từ / dịch vụ | Chung | `white` |
+| `#gioi-thieu` | 5–8 từ | Tiêu đề trên vệt cọ navy, 1 ảnh văn phòng khung trắng đứng thẳng trên vòng tròn cam, 3 USP trong dải viền đứt. Trên điện thoại ảnh và khung USP nằm giữa, cách đều hai mép | Chung | `white` |
+| `#quy-trinh` | 5–8 từ | 4 thẻ và thanh tiến trình chạy theo cuộn, 12–16 từ / bước | Chung | `surface` |
+| `#hoi-dap` | 5–8 từ | 4–5 câu dạng thẻ rời + ô đặt câu hỏi | Chung | `surface` |
+| `#dang-ky` | 6–10 từ | 15–22 từ hướng dẫn | Chung | `tint` |
+| `#lien-he` | 5–8 từ | Bảng địa chỉ, SĐT, chỉ đường | Chung | `white` |
 | Footer | Tên đầy đủ | 25–35 từ | 56 / 44px | `navy` |
 
 - Số từ tính theo bản tiếng Việt. Bản tiếng Anh bám theo độ dài tương đương.
+- **Khoảng cách giữa hai section ("Chung")**: tổng 96px PC, 64px mobile, gồm đệm dưới 56 / 36px của section trên và đệm trên 40 / 28px của section dưới. Không cộng thêm khoảng riêng cho từng section.
 - Tiêu đề → nội dung: 48px PC, 32px mobile. Khoảng cách thẻ: 28px PC, 16px mobile. Đoạn văn rộng tối đa 640px.
 - Nền section chuyển dần sang nhau, không cắt gắt. Riêng footer có mép cong.
 - **Không để một chữ rơi xuống dòng cuối** ở mọi kích thước màn hình.
@@ -200,16 +201,18 @@ Công chứng: viết "hỗ trợ công chứng" hoặc "dịch thuật công ch
 | Nhóm | File (số đầu tên) | Dùng thế nào |
 |---|---|---|
 | Văn phòng Hà Nội | 42, 47, 52 | Dùng cho giới thiệu / văn phòng |
-| Mặt tiền Đà Nẵng | 44, 49, 53 | Như trên. SĐT trên biển ghi 0617…, khác website |
+| Mặt tiền Đà Nẵng | 44, 49, 53 | Như trên. SĐT trên biển ghi 0617…, khác website. `#gioi-thieu` dùng bản `da-nang-front.webp`: cắt phần dưới và che số này |
 | Mặt tiền TP.HCM | 43, 48, 54 | Dùng cho văn phòng TP.HCM. Biển số nhà 140/1 Lý Chính Thắng đọc được trong ảnh |
 | Mặt tiền Đà Nẵng, biển cũ | 41 | Không dùng |
-| Hồ sơ, tài liệu thật | 46, 51 | Dùng bản đã làm mờ `public/images/documents/ho-so.webp` |
+| Hồ sơ, tài liệu thật | 46, 51 | Hiện không dùng trên trang |
 | Hồ sơ khác | 24, 45, 50 | Chỉ dùng khi đã che thông tin cá nhân |
-| Poster quảng cáo | 1, 3, 4, 5, 6, 26 | Chỉ tham khảo nội dung. Không đưa nguyên poster lên web (chữ chìm trong ảnh, hotline khác) |
+| Poster quảng cáo | 1, 3, 4, 5, 6, 26 | Chỉ tham khảo nội dung. Không đưa nguyên poster lên web (chữ chìm trong ảnh, hotline khác). |
 | Giấy tờ có tên, dấu, chữ ký | Nhiều file | **Không dùng** nếu chưa che hết thông tin |
 | Bài học tiếng Anh, thông báo nghỉ lễ | Nhiều file | Không liên quan, không dùng |
 
-Một số ảnh văn phòng và poster có ký hiệu ngôi sao 4 cánh của công cụ AI ở góc. ⚠️ Cần khách xác nhận ảnh phản ánh đúng thực tế. Bộ ảnh **không có ảnh phong cảnh Hàn Quốc / Trung Quốc**, nên 4 ảnh điểm đến trong `public/images/placeholder/` là **ảnh tạo bằng AI**, dùng tạm cho demo.
+Một số ảnh văn phòng và poster có ký hiệu ngôi sao 4 cánh của công cụ AI ở góc. ⚠️ Cần khách xác nhận ảnh phản ánh đúng thực tế. Bộ ảnh **không có ảnh phong cảnh Hàn Quốc / Trung Quốc**, nên ảnh ghép ở hero, 2 ảnh điểm đến và 4 ảnh mục đích chuyến đi trong `public/images/placeholder/` là **ảnh tạo bằng AI**, dùng tạm cho demo.
+
+5 ảnh ở `#giay-to` (`placeholder/paper-*.webp`, 1200×1200px) là ảnh Pexels, miễn phí cho mục đích thương mại, không bắt buộc ghi nguồn: dịch thuật [5439434](https://www.pexels.com/photo/5439434/), sao y [6358840](https://www.pexels.com/photo/6358840/), hợp pháp hóa [9858904](https://www.pexels.com/photo/9858904/), tài chính [7414218](https://www.pexels.com/photo/7414218/), visa khẩn [30782813](https://www.pexels.com/photo/30782813/). Không ghi đây là nhân viên hay văn phòng Tân Á.
 
 `public/images/library/` chứa giấy tờ có tên người và poster hotline cũ. Thư mục này **không được đưa lên bản chạy thật** (đã loại trong `.vercelignore`).
 
@@ -218,7 +221,7 @@ Một số ảnh văn phòng và poster có ký hiệu ngôi sao 4 cánh của c
 | Style | Vai trò | Áp dụng | Không lấy |
 |---|---|---|---|
 | Conversion-Optimized | Khung trang | Hero 2 nút, thẻ visa và ô mục đích dẫn vào form, nút đăng ký sau quy trình, form có thanh 3 bước, nút nổi | Đếm ngược, khan hiếm, ưu đãi giả |
-| Flat Design | Hình ảnh | Mảng màu đặc, icon nét cho từng loại visa và giấy tờ, viền mảnh, hover 150–200ms chỉ đổi màu | Lớp phủ gradient trên ảnh, phóng ảnh khi hover, bóng nặng |
+| Flat Design | Hình ảnh | Mảng màu đặc, icon nét cho từng loại visa và giấy tờ, viền mảnh, hover 150–200ms chỉ đổi màu | Lớp phủ gradient trên ảnh (trừ `#muc-dich`), phóng ảnh khi hover, bóng nặng |
 | Trust & Authority | Lớp tin cậy | Mỗi USP có link để tự kiểm chứng, ảnh và địa chỉ văn phòng, quy trình rõ, câu miễn trừ cạnh nút gửi | Huy hiệu, chứng chỉ, bộ đếm, tỷ lệ đậu |
 | Hero-Centric | Màn hình đầu | Một lời hứa, 2 nút, ảnh lớn | Glow, pulse |
 | Micro-interactions | Phản hồi | Báo đã điền sẵn, báo loại visa bị đặt lại, trạng thái đã sao chép, FAQ đổi dấu +/− | Hiệu ứng trang trí |
@@ -226,18 +229,24 @@ Một số ảnh văn phòng và poster có ký hiệu ngôi sao 4 cánh của c
 
 **Chống "AI slop"** ✅ (người dùng yêu cầu 17/12/2026):
 
-- Không đặt icon trong ô vuông hay ô tròn màu. Icon đứng trần, chỉ dùng khi giúp nhận ra nhanh: mục đích chuyến đi, giấy tờ, nút gọi và nhắn tin.
+- Không đặt icon trong ô vuông hay ô tròn màu, trừ nút mở câu hỏi ở `#hoi-dap`. Icon đứng trần, chỉ dùng khi giúp nhận ra nhanh: mục đích chuyến đi, giấy tờ, nút gọi và nhắn tin.
 - Không lặp lưới thẻ "icon, tiêu đề, mô tả". Thông tin dạng danh sách thì làm bảng có đường kẻ.
-- Mỗi section một bố cục riêng. Tiêu đề canh trái, không canh giữa hàng loạt.
-- Màu cam chỉ dùng cho thứ bấm được, cùng dải cam và hai dòng tên nước ở hero.
-- Chữ "Tân Á" màu đỏ chỉ ở tiêu đề "Vì sao chọn Tân Á".
-- Mỗi ảnh chỉ xuất hiện một lần trên trang. Ảnh cắt chữ nhật, không bo hình lá.
-- Mũi tên chỉ ở các dòng chọn loại visa. Hiệu ứng hiện dần chỉ áp dụng cho ảnh.
+- Mỗi section một bố cục riêng. Tiêu đề canh trái. Chỉ tiêu đề `#dich-vu`, `#muc-dich`, `#giay-to`, `#hoi-dap` (có bóng chữ mờ phía sau) và chữ dưới vòng ảnh ở `#giay-to` canh giữa, theo yêu cầu và mẫu người dùng gửi. Tiêu đề `#quy-trinh` canh giữa riêng trên điện thoại.
+- Màu cam chỉ dùng cho thứ bấm được, cùng dải cam, khung ảnh và hai dòng tên nước ở hero, ô tên Tân Á và vòng tròn cam ở `#gioi-thieu`, viền ảnh đang xem ở `#giay-to`, thẻ và thanh tiến trình đang xem ở `#quy-trinh`.
+- Không tô đỏ chữ "Tân Á" trong tiêu đề, vì đỏ và cam đặt cạnh nhau bị chói.
+- Mỗi ảnh chỉ xuất hiện một lần trên trang. Ảnh cắt chữ nhật, riêng `#dich-vu` có một cạnh chéo `#gioi-thieu` có khung trắng, hero có khung bo góc và `#giay-to` có ảnh tròn, theo mẫu người dùng gửi.
+- Mũi tên chỉ ở các dòng chọn loại visa. Hiệu ứng hiện dần chỉ áp dụng cho ảnh. Riêng tiêu đề hero có hiệu ứng gập mở từng chữ (`FoldText`) và câu dẫn hero có vệt sáng chạy qua chữ (`ShinyText`), cả hai đứng yên khi máy bật giảm chuyển động. Ảnh ở `#gioi-thieu` có thêm hiệu ứng bồng bềnh nhẹ, dừng khi rê chuột và tắt khi máy bật giảm chuyển động.
 - Không lặp một ý ở nhiều section.
 
 Quy tắc khác:
 
-- Nền section vẫn chuyển dần theo mục 6.4. Đây là ngoại lệ duy nhất của quy tắc không gradient.
+- `#dich-vu`: thẻ Hàn Quốc được ghim, thẻ Trung Quốc trượt lên phủ lên theo cuộn trang. Không chặn cuộn. Có nút chọn quốc gia ở góc ảnh. Màn hình thấp hoặc quá dẹt thì hai thẻ xếp dọc, không ghim.
+- `#giay-to`: khối được ghim, cuộn trang thì vòng ảnh quay sang mục kế tiếp, tên và mô tả đổi theo. Bấm vào ảnh để tới mục đó. Trên máy tính, chữ nằm giữa hai nút ở đáy khối, không để khoảng trống bên dưới.
+- `#quy-trinh`: trên máy tính khối được ghim, cuộn trang thì thẻ kế tiếp nhô lên và đổi màu, thanh tiến trình chạy tới thẻ đó. Điện thoại và máy tính bảng xếp dọc, thẻ qua giữa màn hình thì được chọn.
+- Các khối ghim không chặn cuộn. Màn hình quá thấp thì không ghim.
+- Quốc kỳ chỉ dùng ở 2 thẻ chọn nước của hero, luôn kèm tên nước.
+- `#muc-dich`: rê chuột hoặc focus bàn phím vào thẻ nhỏ thì hai thẻ trong hàng đổi bề rộng. Trên điện thoại thẻ xếp dọc. Chữ nằm trên ảnh, không có khối màu nền; chân ảnh có lớp tối mờ dần để chữ trắng đạt AA.
+- Nền section vẫn chuyển dần theo mục 6.4. Chỉ nền section và chân ảnh ở `#muc-dich` được dùng gradient.
 - Không đặt chiều rộng cố định theo độ dài chữ tiếng Việt. Kiểm tra cả hai bản ở 375px.
 - Không dùng quốc huy, logo đại sứ quán hay KVAC.
 
@@ -249,12 +258,12 @@ Một landing page, hai ngôn ngữ: **`/`** (tiếng Việt, mặc định) và
 
 | # | Section | Anchor | Tương ứng ở visa5s | Nội dung |
 |---|---|---|---|---|
-| 1 | Header | | Header | Logo, menu, đổi ngôn ngữ, nút gọi |
-| 2 | Hero | `#top` | Hero | Lời hứa chính, 2 nút: đăng ký tư vấn và Zalo |
-| 3 | Dịch vụ visa | `#dich-vu` | Lưới quốc gia | 2 cột lớn **Hàn Quốc** và **Trung Quốc**: loại visa, phần Tân Á làm giúp |
+| 1 | Header | | Header | Logo, menu (có link website dịch thuật, mở tab mới), đổi ngôn ngữ, nút gọi. Trên điện thoại menu mở ra phủ kín màn hình và khóa cuộn trang |
+| 2 | Hero | `#top` | Hero | 2 thẻ chọn nhanh quốc gia, lời hứa chính, 2 nút: đăng ký tư vấn và Zalo. |
+| 3 | Dịch vụ visa | `#dich-vu` | Lưới quốc gia | 2 thẻ lớn **Hàn Quốc** và **Trung Quốc** chồng nhau theo cuộn: loại visa, phần Tân Á làm giúp |
 | 4 | Mục đích chuyến đi | `#muc-dich` | "Bạn xin visa với mục đích gì?" | Du lịch, công tác, thăm thân, kết hôn (chỉ Trung Quốc). Bấm thì điền sẵn form |
 | 5 | Giấy tờ kèm theo | `#giay-to` | | Dịch thuật công chứng, sao y, hợp pháp hóa, chứng minh công việc / tài chính, visa khẩn |
-| 6 | Vì sao chọn Tân Á | `#gioi-thieu` | Giới thiệu + số liệu | 3 USP ở mục 5, ảnh 3 văn phòng |
+| 6 | Vì sao chọn Tân Á | `#gioi-thieu` | Giới thiệu + số liệu | 3 USP ở mục 5, ảnh mặt tiền văn phòng Đà Nẵng |
 | 7 | Quy trình 4 bước | `#quy-trinh` | Quy trình | Tư vấn → Chuẩn bị và dịch hồ sơ → Đặt lịch, nộp hồ sơ → Nhận kết quả |
 | 8 | Câu hỏi thường gặp | `#hoi-dap` | | Chỉ câu trả lời được từ tài liệu này |
 | 9 | Đăng ký tư vấn | `#dang-ky` | Form đăng ký | F-02 |
@@ -273,13 +282,14 @@ Một landing page, hai ngôn ngữ: **`/`** (tiếng Việt, mặc định) và
 |---|---|---|
 | **F-01** | Landing page | Đủ section ở mục 7, đúng thứ tự |
 | **F-02** | Form đăng ký tư vấn | Xem 8.1 |
-| **F-03** | Nút liên hệ nổi | Zalo, Messenger, Gọi. Không che nút gửi form trên điện thoại |
+| **F-03** | Nút liên hệ nổi | Zalo, Messenger, Gọi. Trên điện thoại ẩn khi đang xem form, thẻ visa hoặc vòng ảnh giấy tờ, để không che nút |
 | **F-04** | Hai ngôn ngữ | `/` và `/en`, nút đổi ngôn ngữ giữ nguyên section đang xem. Dịch đủ giao diện, lỗi form, `alt`, metadata |
-| **F-05** | Chọn nhanh dịch vụ | Bấm ở thẻ visa hoặc mục đích thì cuộn tới form và điền sẵn |
+| **F-05** | Chọn nhanh dịch vụ | Bấm ở thẻ cờ trong hero, thẻ visa hoặc mục đích thì cuộn tới form và điền sẵn |
 | **F-06** | Văn phòng | Bảng 3 dòng: địa chỉ, gọi, mở chỉ đường Google Maps theo địa chỉ |
 | **F-07** | FAQ | Dạng mở/đóng, dùng được bằng bàn phím |
 | **F-08** | SEO và chia sẻ | Metadata riêng từng ngôn ngữ, `hreflang`, ảnh Open Graph, JSON-LD cho 3 văn phòng |
 | **F-09** | Facebook Pixel (tùy chọn) | ID từ `NEXT_PUBLIC_FB_PIXEL_ID`. Không có ID thì không tải gì. Sự kiện: `PageView`, `Lead`, `Contact` |
+| **F-10** | Ô đặt câu hỏi | Ở `#hoi-dap`. Sao chép câu hỏi rồi mở Zalo, không báo là đã gửi. Báo lỗi khi để trống |
 
 ### 8.1 Form F-02
 
@@ -404,6 +414,26 @@ Các con số trên website khách như "6000+ dự án", "50 ngôn ngữ", "d�
 
 | Ngày | Thay đổi |
 |---|---|
+| 17/12/2026 | Người dùng yêu cầu thêm link dichthuattana.com vào menu header và footer (mục 7) |
+| 17/12/2026 | Điện thoại: người dùng yêu cầu ảnh và khung USP ở `#gioi-thieu` không lệch trái, phải; tiêu đề `#quy-trinh` canh giữa (mục 6.4, 6.6) |
+| 17/12/2026 | Điện thoại: người dùng yêu cầu menu phủ kín màn hình và khóa cuộn, ảnh hero nằm sát dưới hai nút (mục 6.4, 7) |
+| 17/12/2026 | Hero: người dùng yêu cầu giảm chiều cao trên màn hình lớn (mục 6.4) |
+| 17/12/2026 | Người dùng yêu cầu bỏ khoảng trống thừa giữa các section: dùng chung một khoảng cách, `#quy-trinh` không còn khung ghim cao cả màn hình (mục 6.4) |
+| 17/12/2026 | Hero: người dùng yêu cầu câu dẫn có hiệu ứng ShinyText của React Bits (mục 6.6) |
+| 17/12/2026 | `#giay-to`: người dùng yêu cầu tiêu đề canh giữa, thay 5 ảnh vỡ nét bằng ảnh Pexels, bỏ khoảng trống dưới vòng ảnh (mục 6.5, 6.6) |
+| 17/12/2026 | `#muc-dich`: người dùng yêu cầu tiêu đề canh giữa, chữ đè lên ảnh thay khối màu (mục 6.6) |
+| 17/12/2026 | `#dich-vu`: người dùng yêu cầu tiêu đề canh giữa (mục 6.6) |
+| 17/12/2026 | Hero: người dùng yêu cầu tiêu đề có hiệu ứng gập chữ FoldText của React Bits (thêm thư viện `gsap`) và ảnh nằm giữa chiều dọc trên máy tính (mục 6.6) |
+| 17/12/2026 | Hero: người dùng yêu cầu bỏ ô văn phòng và ô số điện thoại (mục 7) |
+| 17/12/2026 | `#gioi-thieu`: ảnh đứng thẳng, giữ hiệu ứng bồng bềnh (nhấp nhô và trôi ngang) |
+| 17/12/2026 | Theo mẫu người dùng gửi: `#giay-to` thành vòng 5 ảnh quay theo cuộn, thay bảng kê (mục 6.4, 6.5, 6.6) |
+| 17/12/2026 | Theo mẫu người dùng gửi: `#quy-trinh` có thẻ và thanh tiến trình chạy theo cuộn (mục 6.4, 6.6) |
+| 17/12/2026 | Theo mẫu người dùng gửi: hero có thẻ cờ, dải chéo, khung ảnh với công trình nhô ra, ô văn phòng và điện thoại. Giữ nền trắng theo yêu cầu khách (mục 6.4, 6.6, 7; F-05) |
+| 17/12/2026 | `#gioi-thieu`: người dùng yêu cầu thay ảnh dính logo Gemini và thêm hiệu ứng bồng bềnh (mục 6.5, 6.6) |
+| 17/12/2026 | Theo mẫu người dùng gửi lần 2: `#gioi-thieu` có vệt cọ, ảnh khung trắng nghiêng và dải viền đứt, thay bố cục 3 khung ảnh. Không dùng lời chúc đậu visa, cờ và chữ viết tay trong mẫu (mục 6.4, 6.6, 7) |
+| 17/12/2026 | Theo mẫu người dùng gửi: `#dich-vu` thành 2 thẻ chồng nhau theo cuộn (mục 6.4, 6.6, 7; F-03) |
+| 17/12/2026 | Theo mẫu người dùng gửi: `#hoi-dap` có tiêu đề giữa, thẻ câu hỏi rời và ô đặt câu hỏi (F-10) |
+| 17/12/2026 | Theo mẫu người dùng gửi: `#muc-dich` thành 4 thẻ ảnh so le, `#gioi-thieu` có 3 khung ảnh và dải cam uốn quanh. Thêm 4 ảnh mục đích tạo bằng AI (mục 6.4, 6.5, 6.6) |
 | 17/12/2026 | Người dùng thấy trang giống "AI slop": làm lại bố cục các section, thêm quy tắc chống slop (mục 6.6), đổi nền `#muc-dich` và `#giay-to` (mục 6.4) |
 | 17/12/2026 | Người dùng chốt bộ phong cách (mục 6.6) và quy tắc ghép màu (mục 6.3). Form thêm thanh 3 bước, báo điền sẵn và tóm tắt lỗi (mục 8.1) |
 | 17/12/2026 | Người dùng duyệt đề xuất màu, 10 section, form. Chốt số từ, khoảng cách từng section, hero vừa 1 màn hình, không rớt một chữ cuối dòng, không dư khoảng trống trên màn hình lớn (mục 6.4). Xác nhận ảnh TP.HCM; thêm 4 ảnh điểm đến tạo bằng AI (mục 6.5) |

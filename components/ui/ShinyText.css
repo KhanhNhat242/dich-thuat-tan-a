@@ -1,0 +1,29 @@
+.shiny-text {
+  position: relative;
+  display: inline-block;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.shiny-text__glow {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: blur(0.14em);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Chế độ tương phản cao của hệ điều hành: trả lại màu chữ thật */
+@media (forced-colors: active) {
+  .shiny-text {
+    background: none !important;
+    -webkit-text-fill-color: currentColor;
+  }
+}

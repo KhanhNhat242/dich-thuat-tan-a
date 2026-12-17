@@ -14,9 +14,6 @@ export type VisaCountry = {
   id: CountryId
   name: Localized
   visaName: Localized
-  heroNote: Localized
-  heroImage: string
-  heroAlt: Localized
   image: string
   imageAlt: Localized
   types: VisaType[]
@@ -30,9 +27,6 @@ export const countries: VisaCountry[] = [
     id: 'korea',
     name: { vi: 'Hàn Quốc', en: 'South Korea' },
     visaName: { vi: 'Visa Hàn Quốc', en: 'South Korea visa' },
-    heroNote: { vi: 'Du lịch, 5 năm, thăm thân, công tác', en: 'Tourism, 5-year, family, business' },
-    heroImage: '/images/placeholder/korea-hero.webp',
-    heroAlt: { vi: 'Hai du khách trước cung điện ở Seoul', en: 'Two travellers in front of a palace in Seoul' },
     image: '/images/placeholder/korea.webp',
     imageAlt: { vi: 'Con phố nhà cổ hanok nhìn về trung tâm Seoul', en: 'A hanok street looking towards central Seoul' },
     types: [
@@ -51,9 +45,6 @@ export const countries: VisaCountry[] = [
     id: 'china',
     name: { vi: 'Trung Quốc', en: 'China' },
     visaName: { vi: 'Visa Trung Quốc', en: 'China visa' },
-    heroNote: { vi: 'Du lịch, công tác, thăm thân, kết hôn', en: 'Tourism, business, family, marriage' },
-    heroImage: '/images/placeholder/china-hero.webp',
-    heroAlt: { vi: 'Vạn Lý Trường Thành uốn lượn trên đồi', en: 'The Great Wall winding over green hills' },
     image: '/images/placeholder/china.webp',
     imageAlt: { vi: 'Tử Cấm Thành nhìn từ trên cao lúc chiều muộn', en: 'The Forbidden City from above in late afternoon' },
     types: [
@@ -76,6 +67,8 @@ export type Purpose = {
   id: PurposeId
   name: Localized
   text: Localized
+  image: string
+  imageAlt: Localized
   /** Mục đích chỉ áp dụng cho một quốc gia */
   onlyCountry?: CountryId
 }
@@ -85,21 +78,29 @@ export const purposes: Purpose[] = [
     id: 'tourism',
     name: { vi: 'Du lịch', en: 'Tourism' },
     text: { vi: 'Đi chơi một mình, cùng gia đình hoặc nhóm bạn.', en: 'A trip on your own, with family or with friends.' },
+    image: '/images/placeholder/purpose-tourism.webp',
+    imageAlt: { vi: 'Một gia đình đi dạo bên bờ biển Busan', en: 'A family walking along the seafront in Busan' },
   },
   {
     id: 'business',
     name: { vi: 'Công tác', en: 'Business' },
     text: { vi: 'Gặp đối tác, làm việc hoặc trao đổi thương mại.', en: 'Meeting partners, working visits or trade.' },
+    image: '/images/placeholder/purpose-business.webp',
+    imageAlt: { vi: 'Khu tài chính Lục Gia Chủy ở Thượng Hải nhìn từ bờ sông', en: 'The Lujiazui business district in Shanghai seen from the riverside' },
   },
   {
     id: 'family',
     name: { vi: 'Thăm thân', en: 'Family visit' },
     text: { vi: 'Sang thăm người thân đang sống ở nước bạn.', en: 'Visiting relatives who live in the country.' },
+    image: '/images/placeholder/purpose-family.webp',
+    imageAlt: { vi: 'Hai mẹ con ôm nhau trước cửa nhà, cạnh là cháu nhỏ', en: 'A mother and daughter hugging at the front door beside a grandchild' },
   },
   {
     id: 'marriage',
     name: { vi: 'Kết hôn', en: 'Marriage' },
     text: { vi: 'Chỉ áp dụng cho hồ sơ visa Trung Quốc.', en: 'Available for China visa applications only.' },
+    image: '/images/placeholder/purpose-marriage.webp',
+    imageAlt: { vi: 'Cô dâu áo sườn xám đỏ và chú rể trong khu vườn cổ', en: 'A bride in a red qipao and a groom in a classical garden' },
     onlyCountry: 'china',
   },
 ]

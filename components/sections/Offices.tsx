@@ -10,7 +10,7 @@ const action = 'inline-flex min-h-11 items-center font-semibold whitespace-nowra
 /** Bảng địa chỉ. Ảnh văn phòng đã có ở "Vì sao chọn Tân Á". */
 export function Offices({ locale, t }: SectionProps) {
   return (
-    <Section id="lien-he" tone="white" from="tint" space="md">
+    <Section id="lien-he" tone="white" from="tint">
       <SectionHeading id="lien-he" title={t.offices.title} className="mb-7 lg:mb-12" />
       <ul className="border-t-2 border-navy">
         {offices.map((office) => (
